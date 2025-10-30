@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from tqdm import tqdm
 
 # ---------- Algoritmos ----------
-# Método ingênuo O(n²)
+
 def verifica_soma_ingenua(vetor, x):
     for i in range(len(vetor)):
         for j in range(i + 1, len(vetor)):
@@ -13,7 +13,7 @@ def verifica_soma_ingenua(vetor, x):
                 return True
     return False
 
-# Busca binária auxiliar
+
 def busca_binaria(vetor_ordenado, valor, inicio):
     """Busca binária em vetor_ordenado a partir do índice 'inicio'"""
     esq, dir = inicio, len(vetor_ordenado) - 1
@@ -29,13 +29,11 @@ def busca_binaria(vetor_ordenado, valor, inicio):
     
     return False
 
-# Método eficiente O(n log n) com ordenação + busca binária (divisão e conquista)
 def verifica_soma_eficiente(vetor, x):
-    vetor_ordenado = sorted(vetor)  # O(n log n)
+    vetor_ordenado = sorted(vetor) 
     
-    for i in range(len(vetor_ordenado)):  # O(n)
+    for i in range(len(vetor_ordenado)): 
         complemento = x - vetor_ordenado[i]
-        # Busca binária O(log n) - Divisão e Conquista
         if busca_binaria(vetor_ordenado, complemento, i + 1):
             return True
     
@@ -74,7 +72,6 @@ for n in tqdm(tamanhos, desc="Executando experimentos"):
     tempos_ingenuo.append(np.mean(tempos_i))
     tempos_eficiente.append(np.mean(tempos_e))
 
-# ---------- Gráfico com dois eixos Y ----------
 fig, ax1 = plt.subplots(figsize=(12, 7))
 
 # Eixo principal (esquerda) - Algoritmo Ingênuo
@@ -92,7 +89,6 @@ ax2.set_ylabel('Tempo Ordenação O(n log n) (s)', color=color_eficiente, fontsi
 ax2.plot(tamanhos, tempos_eficiente, '-s', color=color_eficiente, label='Ordenação + Busca Binária O(n log n)', linewidth=2)
 ax2.tick_params(axis='y', labelcolor=color_eficiente)
 
-# Título e legendas
 plt.title('Comparação Experimental — Soma de Preços (Cupom)', fontsize=13, fontweight='bold')
 fig.legend(loc='upper left', bbox_to_anchor=(0.12, 0.88), fontsize=10)
 
